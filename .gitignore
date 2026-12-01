@@ -1,0 +1,17 @@
+# secrets
+.env
+
+# environments
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# derived / rebuildable (raw data IS committed; see data/raw)
+data/cache/
+data/wealthgraph.duckdb
+data/wealthgraph.duckdb.wal
+
+.DS_Store

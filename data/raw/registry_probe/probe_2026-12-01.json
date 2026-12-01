@@ -1,0 +1,50 @@
+[
+  {
+    "probe": "CA_bizfile_search_api",
+    "url": "https://bizfileonline.sos.ca.gov/api/Records/businesssearch",
+    "checked_at": "2026-12-01T02:40:49+00:00",
+    "http_status": 429,
+    "blocked_marker": null,
+    "scriptable": false
+  },
+  {
+    "probe": "CA_official_api",
+    "url": "https://calico.sos.ca.gov/cbc/v1/api/BusinessEntityKeywordSearch?search-term=test",
+    "checked_at": "2026-12-01T02:40:49+00:00",
+    "http_status": 401,
+    "blocked_marker": "subscription key",
+    "scriptable": false
+  },
+  {
+    "probe": "FL_sunbiz_search",
+    "url": "https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResults?inquiryType=EntityName&searchTerm=test",
+    "checked_at": "2026-12-01T02:40:50+00:00",
+    "http_status": 403,
+    "blocked_marker": "_cf_chl",
+    "scriptable": false
+  },
+  {
+    "probe": "DE_ecorp_search",
+    "url": "https://icis.corp.delaware.gov/ecorp/entitysearch/namesearch.aspx",
+    "checked_at": "2026-12-01T02:40:50+00:00",
+    "http_status": 200,
+    "blocked_marker": null,
+    "scriptable": true
+  },
+  {
+    "probe": "NY_dos_search",
+    "url": "https://apps.dos.ny.gov/publicInquiry/",
+    "checked_at": "2026-12-01T02:40:50+00:00",
+    "http_status": null,
+    "blocked_marker": "error: ConnectionError",
+    "scriptable": false
+  },
+  {
+    "probe": "MA_corp_search",
+    "url": "https://corp.sec.state.ma.us/corpweb/CorpSearch/CorpSearch.aspx",
+    "checked_at": "2026-12-01T02:40:50+00:00",
+    "http_status": 200,
+    "blocked_marker": "incapsula",
+    "scriptable": false
+  }
+]

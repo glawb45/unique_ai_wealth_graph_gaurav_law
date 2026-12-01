@@ -1,0 +1,14 @@
+metric,value
+Filings (D + D/A),90088
+  of which new notices (D),56879
+  of which amendments (D/A),33209
+Unique issuers (CIK),70138
+Filings with >=1 named individual,88.0%
+"Filings with >=1 named individual, excl. serial filers",66.3%
+Issuers with >=1 named individual,87.1%
+"Issuers with >=1 named individual, excl. serial filers",64.6%
+Issuers classified operating company,15.2%
+  of which already public (SEC ticker list) - covered by Form 4,579
+Issuers operating AND >=1 non-serial named individual (usable core),15.0% (10498)
+  ... and private (no ticker),14.1% (9919)
+  ... and operating with disclosed revenue range,4.1%

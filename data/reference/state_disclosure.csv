@@ -1,0 +1,9 @@
+state,owners_public,officers_directors_public,registered_agent_public,notes,registry_url,researched_on
+DE,no,no,yes,"Public search shows name, file number, formation date, type and registered agent. Directors appear on the annual franchise-tax report but it is not published.",https://icis.corp.delaware.gov/ecorp/entitysearch/namesearch.aspx,2026-11-30
+CA,no,yes,yes,"Statement of Information lists CEO, CFO, Secretary and directors (corps) or managers/CEO (LLCs) - including Delaware companies registered to do business in CA. Script access blocked (Imperva); official API needs sign-up key.",https://bizfileonline.sos.ca.gov/search/business,2026-11-30
+NY,no (LLC Transparency Act filings are not public),partial,yes,"Corporations: CEO name and principal office from biennial statement. LLCs: no members or managers.",https://apps.dos.ny.gov/publicInquiry/,2026-11-30
+TX,no,yes (via Comptroller franchise-tax Public Information Report),yes,"SOSDirect charges per search and needs an account; officer/director names come from the Comptroller's franchise tax search.",https://comptroller.texas.gov/taxes/franchise/,2026-11-30
+MA,no,yes,yes,"Corporations Division search lists officers/directors and LLC managers.",https://corp.sec.state.ma.us/corpweb/CorpSearch/CorpSearch.aspx,2026-11-30
+FL,partial (LLC authorized members are often owners),yes,yes,"Sunbiz lists officers/directors and LLC managers/authorized members. Script access blocked (Cloudflare).",https://search.sunbiz.org/,2026-11-30
+WA,no,yes (governors),yes,"Annual report lists governors (officers/directors).",https://ccfs.sos.wa.gov/,2026-11-30
+FEDERAL (FinCEN BOI),no (never public; domestic companies exempted by March 2025 interim rule),n/a,n/a,"Corporate Transparency Act beneficial-ownership data was only ever accessible to government and financial institutions with consent.",https://www.fincen.gov/boi,2026-11-30
