@@ -66,4 +66,4 @@ State registries (blocked or login-gated) · LinkedIn, Crunchbase, PitchBook (lo
 
 **Partly, and the line is clear.** *Who:* yes, about 10k private operating issuers per 18 months, classified with measured precision, and confirmed by a cheap second source for about a quarter. *How much:* only wide bands; narrowing them needs licensed valuation or cap-table data. *When:* mostly no; liquidity becomes visible only when it is nearly done. *Who can introduce:* public data gives the fund and board skeleton, but the bank's client list should be the anchor. **Recommendation:** build the identity and classification layer now, treat wealth and timing as ranked signals with stated confidence, and invest next in licensed valuation data and the bank's own relationship data.
 
-*AI use: built with Claude (Anthropic) as a coding assistant for design discussion, code and output review. The 50 labels are mine, made without seeing predictions.*
+*AI use: built with Claude (Anthropic) as a coding assistant for design discussion, code structure and output review. The 50 labels are mine, made without seeing predictions.*

@@ -99,4 +99,4 @@ The code lives in `src/wealthgraph/`. `collectors/` has one module per source. T
 
 ## AI assistance
 
-This was built with Claude (Anthropic) as a coding assistant: discussing the approach, writing code, and reviewing outputs. The 50 labels were made by hand by the author without seeing the classifier's predictions. The optional LLM judge is a separate local model used only as a second annotator.
+This was built with Claude (Anthropic) as a coding assistant: discussing the approach, helping assemble a code structure, and reviewing outputs. The 50 labels were made by hand by the author without seeing the classifier's predictions.
