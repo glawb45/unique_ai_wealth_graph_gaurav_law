@@ -12,7 +12,7 @@
 | ≥1 named individual (a real person, not "N/A / XYZ GP LLC") | 88.0% | 87.1% |
 | … excluding serial filers (a person named on 10+ issuers: platform and fund-admin staff) | 66.3% | 64.6% |
 | Operating company (classifier, all issuers) | | 15.2%, of which 579 are already public (Form 4 covers them) |
-| **Private operating company with a non-serial named person** | | **14.1% (9,919)** |
+| **Private operating company with a non-serial named person** | | **14.1% (9,895)** |
 | … that also discloses a revenue range | | 4.1% |
 
 **By state of incorporation:** Delaware 70.3% of issuers and 60% of operating companies; Cayman 7.6% (almost all funds); no other state above 3%.
@@ -56,14 +56,22 @@ Mid-market companies have websites *more* often than the largest raisers (32/60 
 
 **Labels:** 50 issuers drawn at random by a fixed hash *before* the classifier was written, and labelled by hand with the written rule in `data/labels/LABELLING_GUIDE.md`, without seeing predictions.
 
-| Layer | Operating precision | Operating recall | Macro precision | Macro recall |
-|---|---|---|---|---|
-| Base | TODO | TODO | TODO | TODO |
-| Enriched | TODO | TODO | TODO | TODO |
+Labels: 26 fund, 12 spv, 8 operating, 4 shell_holding.
 
-Per-class figures with bootstrap 95% CIs are in `outputs/part3_evaluation.md`. *n = 50 and only ~36 are pooled funds, so the CIs for the rare classes are wide.*
+| Run | Layer | Accuracy | Operating precision | Operating recall | Macro precision | Macro recall |
+|---|---|---|---|---|---|---|
+| **Blind** (labels never seen) | Base | 0.74 | 1.00 (6/6) | 0.75 (6/8) | 0.59 | 0.55 |
+| **Blind** | Enriched | 0.76 | **1.00 (7/7)** | **0.88 (7/8)** | 0.59 | 0.58 |
+| After one fix found on these labels | Enriched | 0.88 | 1.00 (7/7) | 0.88 (7/8) | 0.68 | 0.71 |
 
-**Error pattern I could not solve: single-deal vehicles with no tell-tale name.** Examples are "PSCP Ice, LLC", "SPCM – Fetch Senior Debt LLC" and "Argentarii PC – Z Park Holdings". They file under "Investing" or "Other", use no SPV platform, carry no "SPV" or "Series" wording, and have no website. On Form D they look the same as a family holding company, and in reality they're one-deal SPVs. Separating them needs the *investor* side (how many investors and who), which Form D only gives as a count. [TODO: add the error patterns from the labelled set]
+**The decision a banker cares about is operating vs everything else.** The classifier never called a vehicle operating, but with only 7 predictions the 95% interval on precision is 0.65–1.00 (Wilson). The bootstrap's "1.00–1.00" is an artefact of small n. Website enrichment recovered one operating company that the base layer missed. Full per-class tables are in `outputs/part3_evaluation.md`; the blind run is kept in `outputs/part3_evaluation_blind.md`.
+
+**Errors on the labelled set:**
+- **Series SPVs classified as funds (6 errors in the blind run, fixed).** AngelList-style vehicles are named "SP-0821 Fund I, a series of Unpopular VC, LP" and file as pooled VC funds, so the generic fund signals outvoted the "a series of" marker. The same rule moved **~7,000 issuers from fund to SPV** across the full population (fund 60% → 50%, SPV 20% → 30%). The operating count was unaffected. Because the fix was found by looking at the test labels, the post-fix row above is optimistic.
+- **Single-property investor LLCs (3 errors): the error pattern I could not solve.** NSD Baton Rouge Investors, Skyline Village MHC Partners and OP Meridian Park Holdings are LLCs that own one property for a group of investors. I labelled them shell_holding; the classifier says spv. Both labels are defensible, and my own guide arguably says spv. The same problem appears outside the sample: "PSCP Ice, LLC" and "Argentarii PC – Z Park Holdings" have no SPV wording, platform or website. On Form D, a one-deal pot and a family holding company look identical. Separating them needs the *investor* side (who invested), which Form D gives only as a count. The taxonomy needs a sharper line here, and so did my labelling.
+- **"Big River Real Estate Fund V"** was classified spv. The real-estate vehicle rules outvoted the fund name.
+- **"Ember Sports Inc."** was classified shell_holding. Industry "Other", no revenue and a thin website mean the precision guard refused to call it operating. This is the recall cost of that design choice.
+- **shell_holding is never predicted correctly (0/4).** Every shell label in the sample was predicted spv, so the classifier cannot separate the two vehicle types without investor data.
 
 ## 4. Scored individuals (Part 4)
 
@@ -82,6 +90,8 @@ There are 30 records in `outputs/scored_individuals.csv`. Every field has its ow
 5. **The same person counted twice.** "ELON MUSK" at Fremont and "Elon Musk" at Palo Alto. → Dedupe by normalised name across companies.
 6. **Holding-company re-incorporation reset company age,** so a CEO was called a "likely founder". → Age is ignored for holding-company names.
 7. **GLEIF's legal-name filter is not exact.** It returned "ACAM LP" for "Boxer Onshore Fund, LP". → Our own similarity threshold plus a jurisdiction check.
+8. **Series SPVs classified as funds** (see Part 3). → An explicit "a series of / SPV / co-invest" marker now outranks generic fund signals.
+9. **One of my own labels is wrong.** I labelled "Helios Gaingels Coreshell LLC" shell_holding because of the word "shell". Gaingels is an investor syndicate and Coreshell is a startup, so it's an SPV. I left the label unchanged so that the labels stay as they were before I saw predictions; correcting it would add one more correct SPV.
 
 **Still open:** founder status is inferred (Form D has no founder field). Common names can collide in the EDGAR insider check. Round size comes from Form D's "amount sold", which can combine SAFEs, notes and several closes.
 
@@ -93,7 +103,7 @@ There are 30 records in `outputs/scored_individuals.csv`. Every field has its ow
 - **Press and news:** to date funding rounds and exits.
 - **Pricing public holdings from Form 4** for people who are also insiders.
 - **The Oct–Nov 2026 top-up** from EDGAR daily indexes.
-- **[TODO: LLM second-annotator kappa: done / not done]**
+- **A second human or LLM annotator for Cohen's kappa.** The code is ready (`wealthgraph llm-judge`), but I didn't run it within the time limit. The labels are therefore one person's judgement, and the single-property case above shows that matters.
 
 ## Can this dataset be built?
 

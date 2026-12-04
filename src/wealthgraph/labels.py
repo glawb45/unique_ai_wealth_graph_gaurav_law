@@ -55,7 +55,9 @@ def write_sample_if_absent(con) -> None:
 
 
 def load_labels() -> pd.DataFrame:
-    df = pd.read_csv(SAMPLE_PATH, dtype={"cik": str})
+    df = pd.read_csv(SAMPLE_PATH, dtype={"cik": str, "label": str})
+    # spreadsheets strip leading zeros from CIKs; restore the SEC's 10-digit form
+    df["cik"] = df["cik"].str.strip().str.split(".").str[0].str.zfill(10)
     df["label"] = df["label"].fillna("").str.strip().str.lower()
     bad = df.loc[(df.label != "") & ~df.label.isin(CATEGORIES), "label"].unique()
     if len(bad):

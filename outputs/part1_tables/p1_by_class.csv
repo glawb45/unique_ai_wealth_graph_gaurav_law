@@ -1,5 +1,5 @@
 predicted_class,issuers,pct_issuers,pct_with_named,pct_with_named_non_serial
-fund,41911,59.8,81.0,58.8
-spv,13847,19.7,92.9,47.7
-operating,10677,15.2,99.4,98.3
-shell_holding,3703,5.3,98.5,96.4
+fund,34750,49.5,87.9,66.1
+spv,21043,30.0,77.4,39.4
+operating,10653,15.2,99.4,98.3
+shell_holding,3692,5.3,98.5,96.3

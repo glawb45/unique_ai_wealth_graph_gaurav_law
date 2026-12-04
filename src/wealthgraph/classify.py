@@ -20,6 +20,7 @@ CLASSES = ["spv", "fund", "shell_holding", "operating"]  # order = tie-break pri
 
 RE_SPV = re.compile(r"\bSPV\b|\bA SERIES OF\b|\bSERIES\s+[A-Z0-9-]+\b|\bCO-?INVEST|\bSYNDICATE\b|"
                     r"\bSIDECAR\b|\bDST\b|\bTIC\b|\bDEAL\b", re.I)
+RE_SPV_EXPLICIT = re.compile(r"\bSPV\b|\bA SERIES OF\b|\s-\s*SERIES\s+\w|\bCO-?INVEST", re.I)
 RE_FUND = re.compile(r"\bFUNDS?\b|\bFEEDER\b|\bMASTER\b|\bOPPORTUNIT(?:Y|IES)\b|\bCREDIT\b|"
                      r"\bINCOME\b|\bSTRATEG(?:Y|IES)\b|\bPARTNERS\s+[IVX]+\b|\b[IVX]+,?\s+L\.?P\.?$|"
                      r"\bINVESTORS\s+[IVX]+\b|\bPARALLEL\b|\bOFFSHORE\b|\bVENTURES\s+[IVX]+\b|\bQOF\b|"
@@ -74,6 +75,11 @@ def classify(df: pd.DataFrame) -> pd.DataFrame:
 
     # --- SPV / syndicate -------------------------------------------------------------
     _add(s, r, name.str.contains(RE_SPV), "spv", 3, "spv-style name")
+    # SPVs file as pooled funds and are often named "XX-0821 Fund I, a series of ...", so the
+    # generic fund signals outvoted the explicit marker. Found in the Part 3 error review; see
+    # WRITEUP (the blind metrics are reported before this rule was added).
+    _add(s, r, name.str.contains(RE_SPV_EXPLICIT) & (ft != "Hedge Fund"), "spv", 4,
+         "explicit single-deal marker (SPVs also file as pooled funds)")
     _add(s, r, reach >= PLATFORM_REACH, "spv", 3, f"related person on {PLATFORM_REACH}+ issuers")
     _add(s, r, (reach >= 25) & (reach < PLATFORM_REACH) & pooled, "spv", 1, "serial related person")
     _add(s, r, df["is_tenant_in_common"] | df["is_mineral"], "spv", 2, "TIC/mineral interest")

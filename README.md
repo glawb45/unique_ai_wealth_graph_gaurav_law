@@ -29,6 +29,7 @@ All raw data the pipeline retrieved is committed under `data/raw/`. A re-run is 
 | `data/labels/label_sample_50.csv` | The 50 hand-labelled issuers (label, confidence, reason) |
 | `data/labels/LABELLING_GUIDE.md` | The rule applied while labelling, written before labelling started |
 | `outputs/part3_evaluation.md` | Precision and recall against the hand labels (base and enriched layers), confusion matrices, every error with the classifier's reasons, and kappa |
+| `outputs/part3_evaluation_blind.md` | The same evaluation as first run, before the one classifier fix that the labels revealed |
 | `outputs/scored_individuals.csv` | The 30 scored people. Each field has its own `*_source_url` and `*_retrieved_at` columns. |
 | `outputs/assumptions.md` | Every number used in the wealth, liquidity and introduction-path scoring |
 | `WRITEUP.md` | Two-page write-up |

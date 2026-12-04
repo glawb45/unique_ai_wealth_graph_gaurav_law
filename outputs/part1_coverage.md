@@ -22,78 +22,78 @@ Definitions
 | Issuers with >=1 named individual, excl. serial filers              | 64.6%         |
 | Issuers classified operating company                                | 15.2%         |
 | of which already public (SEC ticker list) - covered by Form 4       | 579           |
-| Issuers operating AND >=1 non-serial named individual (usable core) | 15.0% (10498) |
-| ... and private (no ticker)                                         | 14.1% (9919)  |
+| Issuers operating AND >=1 non-serial named individual (usable core) | 14.9% (10474) |
+| ... and private (no ticker)                                         | 14.1% (9895)  |
 | ... and operating with disclosed revenue range                      | 4.1%          |
 
 ## Issuers by classifier category (base layer, all issuers)
 
 | predicted_class   |   issuers |   pct_issuers |   pct_with_named |   pct_with_named_non_serial |
 |:------------------|----------:|--------------:|-----------------:|----------------------------:|
-| fund              |     41911 |          59.8 |             81   |                        58.8 |
-| spv               |     13847 |          19.7 |             92.9 |                        47.7 |
-| operating         |     10677 |          15.2 |             99.4 |                        98.3 |
-| shell_holding     |      3703 |           5.3 |             98.5 |                        96.4 |
+| fund              |     34750 |          49.5 |             87.9 |                        66.1 |
+| spv               |     21043 |          30   |             77.4 |                        39.4 |
+| operating         |     10653 |          15.2 |             99.4 |                        98.3 |
+| shell_holding     |      3692 |           5.3 |             98.5 |                        96.3 |
 
 ## By state/country of incorporation (issuers)
 
 | jurisdiction_of_incorporation   |   issuers |   pct_issuers |   operating_issuers |   pct_of_operating |
 |:--------------------------------|----------:|--------------:|--------------------:|-------------------:|
-| DELAWARE                        |     49315 |          70.3 |                7063 |               66.2 |
+| DELAWARE                        |     49315 |          70.3 |                7054 |               66.2 |
 | CAYMAN ISLANDS                  |      5317 |           7.6 |                  47 |                0.4 |
-| TEXAS                           |      1855 |           2.6 |                 536 |                5   |
+| TEXAS                           |      1855 |           2.6 |                 531 |                5   |
 | LUXEMBOURG                      |      1133 |           1.6 |                   7 |                0.1 |
 | CALIFORNIA                      |       772 |           1.1 |                 229 |                2.1 |
-| COLORADO                        |       721 |           1   |                 208 |                1.9 |
-| WYOMING                         |       696 |           1   |                 223 |                2.1 |
+| COLORADO                        |       721 |           1   |                 208 |                2   |
+| WYOMING                         |       696 |           1   |                 220 |                2.1 |
 | FLORIDA                         |       675 |           1   |                 189 |                1.8 |
 | NEW YORK                        |       617 |           0.9 |                  94 |                0.9 |
 | OHIO                            |       453 |           0.6 |                  67 |                0.6 |
-| ALL OTHER                       |      8584 |          12.2 |                2014 |               18.9 |
+| ALL OTHER                       |      8584 |          12.2 |                2007 |               18.8 |
 
 ## By principal place of business (issuers)
 
 | principal_place_of_business   |   issuers |   pct_issuers |   operating_issuers |   pct_of_operating |
 |:------------------------------|----------:|--------------:|--------------------:|-------------------:|
 | NY NEW YORK                   |     11003 |          15.7 |                 857 |                8   |
-| CA CALIFORNIA                 |      8705 |          12.4 |                1723 |               16.1 |
-| DE DELAWARE                   |      5725 |           8.2 |                 462 |                4.3 |
-| TX TEXAS                      |      5279 |           7.5 |                1024 |                9.6 |
+| CA CALIFORNIA                 |      8705 |          12.4 |                1722 |               16.2 |
+| DE DELAWARE                   |      5725 |           8.2 |                 461 |                4.3 |
+| TX TEXAS                      |      5279 |           7.5 |                1018 |                9.6 |
 | WA WASHINGTON                 |      4817 |           6.9 |                 327 |                3.1 |
 | FL FLORIDA                    |      3868 |           5.5 |                 607 |                5.7 |
-| E9 CAYMAN ISLANDS             |      3111 |           4.4 |                  16 |                0.1 |
+| E9 CAYMAN ISLANDS             |      3111 |           4.4 |                  16 |                0.2 |
 | MA MASSACHUSETTS              |      2540 |           3.6 |                 552 |                5.2 |
 | IL ILLINOIS                   |      2048 |           2.9 |                 252 |                2.4 |
 | CT CONNECTICUT                |      1731 |           2.5 |                 119 |                1.1 |
-| ALL OTHER                     |     21311 |          30.4 |                4738 |               44.4 |
+| ALL OTHER                     |     21311 |          30.4 |                4722 |               44.3 |
 
 ## Operating companies: where incorporated x where based
 
 | inc                | based_in   |   operating_issuers |   pct |
 |:-------------------|:-----------|--------------------:|------:|
-| DE-incorporated    | other      |                3329 |  31.2 |
-| other-incorporated | other      |                2258 |  21.1 |
-| DE-incorporated    | CA         |                1426 |  13.4 |
+| DE-incorporated    | other      |                3323 |  31.2 |
+| other-incorporated | other      |                2247 |  21.1 |
+| DE-incorporated    | CA         |                1425 |  13.4 |
 | DE-incorporated    | NY         |                 738 |   6.9 |
-| other-incorporated | TX         |                 562 |   5.3 |
+| other-incorporated | TX         |                 558 |   5.2 |
 | DE-incorporated    | MA         |                 504 |   4.7 |
-| DE-incorporated    | TX         |                 462 |   4.3 |
-| DE-incorporated    | FL         |                 379 |   3.5 |
+| DE-incorporated    | TX         |                 460 |   4.3 |
+| DE-incorporated    | FL         |                 379 |   3.6 |
 | other-incorporated | CA         |                 297 |   2.8 |
 | other-incorporated | FL         |                 228 |   2.1 |
 | DE-incorporated    | WA         |                 225 |   2.1 |
 | other-incorporated | NY         |                 119 |   1.1 |
 | other-incorporated | WA         |                 102 |   1   |
-| other-incorporated | MA         |                  48 |   0.4 |
+| other-incorporated | MA         |                  48 |   0.5 |
 
 ## By entity type (issuers)
 
 | entity_type               |   issuers |   pct_issuers |   pct_operating |   pct_named_non_serial |
 |:--------------------------|----------:|--------------:|----------------:|-----------------------:|
 | Limited Partnership       |     27331 |          39   |             1.1 |                   58.2 |
-| Limited Liability Company |     25674 |          36.6 |             8.7 |                   56.4 |
-| Corporation               |     10858 |          15.5 |            72.9 |                   98.9 |
-| Other                     |      5806 |           8.3 |             3.3 |                   67.9 |
+| Limited Liability Company |     25674 |          36.6 |             8.6 |                   56.4 |
+| Corporation               |     10858 |          15.5 |            72.8 |                   98.9 |
+| Other                     |      5806 |           8.3 |             3.2 |                   67.9 |
 | Business Trust            |       405 |           0.6 |             1   |                   48.4 |
 | General Partnership       |        64 |           0.1 |            65.6 |                   76.6 |
 
@@ -134,12 +134,12 @@ Definitions
 
 | probe                 |   http_status | blocked_marker         | scriptable   | checked_at                |
 |:----------------------|--------------:|:-----------------------|:-------------|:--------------------------|
-| CA_bizfile_search_api |           429 | nan                    | False        | 2026-12-01T02:40:49+00:00 |
-| CA_official_api       |           401 | subscription key       | False        | 2026-12-01T02:40:49+00:00 |
-| FL_sunbiz_search      |           403 | _cf_chl                | False        | 2026-12-01T02:40:50+00:00 |
-| DE_ecorp_search       |           200 | nan                    | True         | 2026-12-01T02:40:50+00:00 |
-| NY_dos_search         |           nan | error: ConnectionError | False        | 2026-12-01T02:40:50+00:00 |
-| MA_corp_search        |           200 | incapsula              | False        | 2026-12-01T02:40:50+00:00 |
+| CA_bizfile_search_api |           429 | nan                    | False        | 2026-12-04T03:51:41+00:00 |
+| CA_official_api       |           401 | subscription key       | False        | 2026-12-04T03:51:41+00:00 |
+| FL_sunbiz_search      |           403 | _cf_chl                | False        | 2026-12-04T03:51:42+00:00 |
+| DE_ecorp_search       |           200 | nan                    | True         | 2026-12-04T03:51:42+00:00 |
+| NY_dos_search         |           nan | error: ConnectionError | False        | 2026-12-04T03:51:42+00:00 |
+| MA_corp_search        |           200 | incapsula              | False        | 2026-12-04T03:51:42+00:00 |
 
 ## Provenance
 

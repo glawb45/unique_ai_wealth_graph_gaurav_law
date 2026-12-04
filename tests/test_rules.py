@@ -64,7 +64,11 @@ def test_classifier_core_cases():
                 offering_indefinite=True, adv_major_brand=True),
         _issuer(cik="deal", entity_name="Labels Buyer, LLC", industry_group="Other",
                 entity_type="Limited Liability Company"),
+        # AngelList-style series SPV: generic fund signals must not outvote the marker
+        _issuer(cik="series", entity_name="XY-0821 Fund I, a series of Example VC, LP",
+                industry_group="Pooled Investment Fund", fund_type="Venture Capital Fund",
+                entity_type="Limited Partnership", offering_indefinite=True),
     ])
     got = dict(zip(classify(df).cik, classify(df).predicted_class))
     assert got == {"op": "operating", "spv": "spv", "fund": "fund", "kkr": "fund",
-                   "deal": "shell_holding"}
+                   "deal": "shell_holding", "series": "spv"}
